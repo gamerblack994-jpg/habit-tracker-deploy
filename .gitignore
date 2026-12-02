@@ -21,3 +21,18 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Дополнения из методички
+*/node_modules/
+.env
+dist/
+*/dist/
+*/build/
+*.tsbuildinfo
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.cache/
+.parcel-cache/

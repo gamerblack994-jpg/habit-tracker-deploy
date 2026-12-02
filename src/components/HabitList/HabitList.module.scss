@@ -1,0 +1,182 @@
+// Сетка карточек привычек
+.habitContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+}
+
+// Карточка отдельной привычки
+.habitCard {
+  background: #1714c2; // Глубокий темно-синий фон карточки
+  padding: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+  }
+}
+
+.habitHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+
+  &:hover .habitName,
+  &:hover .editIcon {
+    color: #38bdf8;
+  }
+}
+
+.habitName {
+  color: #f8fafc;
+  font-size: 1.25rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.editIcon {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #94a3b8;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.habitProgress {
+  display: block;
+  color: #94a3b8;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+// Контейнер для расположения кнопок в один ряд
+.buttonGroup {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+// МАЛЕНЬКАЯ кнопка «Удалить» (кораллово-розовый цвет)
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.4rem 0.75rem;   // Меньшие отступы -> компактный размер
+  background-color: #f43f5e;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;         // Уменьшенный шрифт
+  font-weight: 500;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    background-color: #e11d48;
+  }
+}
+
+// БОЛЬШАЯ кнопка «Отметить выполнение» (изумрудно-зеленый цвет)
+.habitButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.65rem 1.2rem;   // Увеличенные отступы -> крупная акцентная кнопка
+  background-color: #086de0;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.95rem;        // Крупный шрифт
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    background-color: #0fbdf1;
+  }
+}
+// Растягиваем контейнер инпута на всю ширину карточки
+.editContainer {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+// Увеличенное поле редактирования под стиль синей карточки
+.editInput {
+  width: 100%;
+  min-height: 50px;              // Высота окна ввода
+  box-sizing: border-box;
+  padding: 0.65rem 1rem;         // Внутренние отступы
+  font-size: 1.2rem;             // Размер шрифта как у заголовка карточки
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 2px solid #ffffff;
+  border-radius: 12px;
+  outline: none;
+  text-align: center;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    background-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+  }
+}
+.editContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.editActions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.9rem;
+  background-color: #10b981;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #059669;
+  }
+}
+
+.cancelButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.9rem;
+  background-color: #64748b;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #475569;
+  }
+}

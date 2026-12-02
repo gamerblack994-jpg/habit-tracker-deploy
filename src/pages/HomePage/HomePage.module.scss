@@ -1,0 +1,66 @@
+// Основной контейнер главной страницы
+.homePage {
+  display: flex;
+  flex-direction: column;        // Выстраиваем элементы в колонку друг под другом
+  align-items: center;           // Центрируем по горизонтали
+  justify-content: center;       // Центрируем по вертикали
+  min-height: 100vh;             // Минимальная высота — весь экран браузера
+  background: linear-gradient(135deg, #93509c 0%, #c9d39d 100%); // Фоновый градиент
+  text-align: center;
+  padding: 20px;
+
+  // Стили для заголовка h1 внутри .homePage
+  h1 {
+    font-size: 2.5rem;
+    color: #682583;
+    margin-bottom: 10px;
+  }
+
+  // Стили для абзаца p внутри .homePage
+  p {
+    font-size: 1.2rem;
+    color: #a626aa;
+    margin-bottom: 25px;
+  }
+}
+
+// Стили логотипа
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain; // Сохраняет пропорции картинки без обрезки
+  margin-bottom: 20px;
+}
+
+// Кнопка-ссылка «Начать»
+.link {
+  display: inline-block;
+  padding: 12px 28px;
+  background-color: #0c0fcc;
+  color: #ffffff;
+  text-decoration: none; // Убираем стандартное подчеркивание ссылки
+  font-weight: bold;
+  border-radius: 100px;  // Делаем кнопку полностью овальной (капсула)
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s; // Плавная смена цвета при наведении
+
+  // Эффект при наведении курсора
+  &:hover {
+    background-color: #059669;
+  }
+}
+
+// Адаптация под планшеты и смартфоны (ширина экрана до 768px)
+@media (max-width: 768px) {
+  .homePage {
+    padding: 15px;
+
+    h1 {
+      font-size: 1.8rem; // Уменьшаем шрифт заголовка на маленьких экранах
+    }
+
+    p {
+      font-size: 1rem;
+    }
+  }
+}

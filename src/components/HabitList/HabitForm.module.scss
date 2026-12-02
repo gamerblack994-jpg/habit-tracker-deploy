@@ -1,0 +1,43 @@
+// Стили контейнера формы добавления привычки
+.form {
+  display: flex;
+  flex-direction: column; // Располагаем поле ввода и кнопку друг под другом
+  gap: 1rem;              // Отступ между полем и кнопкой
+  max-width: 400px;       // Ограничиваем максимальную ширину формы
+  margin: 1rem auto;      // Центрируем форму по горизонтали
+  padding: 1.5rem;
+  background: #2204ca;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+// Стили текстового поля ввода
+.input {
+  padding: 0.75rem;
+  border: 1px solid #0a0ee4;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none; // Убираем стандартную синюю обводку браузера при клике
+
+  // Подсветка рамки, когда курсор находится внутри поля ввода
+  &:focus {
+    border-color: #1124d6;
+  }
+}
+
+// Стили кнопки «Добавить»
+.button {
+  padding: 0.75rem 1.5rem;
+  background-color: #3182ce; 
+  color: #fdfdff; 
+  border: none;
+  border-radius: 8px; 
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer; // Меняем курсор на «руку» при наведении
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #3778b8; // Смена оттенка при наведении мыши
+  }
+}

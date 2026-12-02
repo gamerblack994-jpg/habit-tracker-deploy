@@ -1,0 +1,316 @@
+// CSS-переменные для цветовой схемы уведомлений и индикаторов загрузки
+:root {
+  --spinner-color: #1714c2;
+  --spinner-track: rgba(255, 255, 255, 0.45);
+  --error-bg: #fff5f5;
+  --error-border: #fc8181;
+  --error-text: #c53030;
+  --sync-bg: rgba(23, 20, 194, 0.12);
+  --sync-text: #1714c2;
+}
+// Основной контейнер страницы привычек
+.habitsPage {
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #93509c 0%, #c9d39d 100%);
+  min-height: 100vh;
+  font-family: 'Roboto', sans-serif;
+
+  // Заголовок страницы
+  .title {
+    color: #1714c2;
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  // Текст-описание под заголовком
+  .description {
+    color: #093b92;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  // Адаптивная сетка (CSS Grid) для карточек привычек
+  .habitContainer {
+    display: grid;
+    // Колонки автоматически подстраиваются под ширину экрана (минимум 250px на карточку)
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto 2rem;
+  }
+
+  // Карточка отдельной привычки
+  .habitCard {
+    background: #1c3a9cb4;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 6px rgba(1, 0, 0, 0.63);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    // При наведении карточка слегка приподнимается и светлеет
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      background-color: #f8fafc;
+    }
+
+    // Название привычки
+    .habitName {
+      display: block;
+      color: #2d3748;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    // Текст текущего прогресса в процентах
+    .habitProgress {
+      display: block;
+      color: #718096;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  // Кнопка добавления привычки
+  .addButton {
+    display: inline-block;
+    background: #0b2fcf;
+    margin: 1rem 0;
+    margin-left: 15px;
+    color: #fff;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    border-radius: 100px;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: #0a2b96;
+    }
+  }
+}
+
+// Кнопка перехода на страницу «Посмотреть статистику»
+.statsButton {
+  display: inline-block;
+  margin: 1rem 0;
+  margin-left: 15px;
+  padding: 0.75rem 2rem;
+  background: #0a31df;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 100px;
+  border: 2px solid #0a31df;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: #0a2b96;
+  }
+
+  // Адаптация кнопки для узких мобильных экранов
+  @media (max-width: 480px) {
+    margin-left: 0;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Адаптация под планшеты (до 768px)
+@media (max-width: 768px) {
+  .habitsPage {
+    padding: 1rem;
+
+    .title {
+      font-size: 2rem;
+    }
+
+    .description {
+      font-size: 1rem;
+    }
+  }
+
+  .habitCard {
+    padding: 1rem;
+  }
+}
+
+// Адаптация под смартфоны (до 480px)
+@media (max-width: 480px) {
+  .habitsPage {
+    .description {
+      font-size: 0.9rem;
+    }
+
+    .habitCard {
+      padding: 0.75rem;
+      .habitName {
+        font-size: 1rem;
+      }
+      .habitProgress {
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+// Адаптация сетки под небольшие ноутбуки и планшеты (до 1024px)
+@media (max-width: 1024px) {
+  .habitContainer {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    padding: 0 15px;
+  }
+}
+
+// На мобильных экранах (до 480px) выстраиваем карточки в 1 колонку
+@media (max-width: 480px) {
+  .habitContainer {
+    grid-template-columns: 1fr; 
+  }
+
+  .habitCard {
+    padding: 1rem;
+  }
+
+  .habitName {
+    font-size: 1rem;
+  }
+
+  .habitProgress {
+    font-size: 0.85rem;
+  }
+}
+// Контейнер первичной загрузки с анимацией спиннера
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  gap: 1rem;
+  transition: opacity 0.3s ease;
+}
+
+// Вращающееся кольцо загрузки
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--spinner-track);
+  border-top-color: var(--spinner-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loadingText {
+  color: var(--spinner-color);
+  font-weight: 500;
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+// Баннер сообщения об ошибке с иконкой
+.errorBanner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  padding: 0.9rem 1.25rem;
+  background-color: var(--error-bg);
+  border: 2px solid var(--error-border);
+  border-radius: 12px;
+  color: var(--error-text);
+  box-shadow: 0 4px 10px rgba(197, 48, 48, 0.12);
+  animation: slideDown 0.3s ease forwards;
+  transition: all 0.3s ease;
+}
+
+.errorIcon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.errorText {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.retryButton {
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  background-color: var(--error-text);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+// Индикатор выполнения фоновой операции с API
+.operationBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 1rem;
+  margin-bottom: 1rem;
+  background-color: var(--sync-bg);
+  color: var(--sync-text);
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: fadeIn 0.25s ease;
+}
+
+.miniSpinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--spinner-track);
+  border-top-color: var(--sync-text);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+// Плавное появление списка привычек после завершения загрузки
+.contentFadeIn {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
